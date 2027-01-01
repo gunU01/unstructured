@@ -543,8 +543,6 @@ _MISLABELLED_HEADER_TEXTS = [
     ("ks_c_5601-1987", "cp949", "네일샾 예약"),
     ("euc-kr", "utf-8", "네일샾 예약"),
     ("gb2312", "gbk", "朱镕基先生"),
-    # -- the bytes of "請" are the Armenian letter "Ո" in UTF-8 --
-    ("gb2312", "gbk", "請查收"),
     ("gb2312", "utf-8", "版本中abc"),
     ("iso-8859-1", "cp1252", "Price – “€5”"),
     ("iso-8859-1", "utf-8", "It’s a café"),
@@ -729,6 +727,7 @@ def test_partition_email_reads_an_attached_email_with_a_malformed_header(
         ("=?ks_c_5601-1987?Q?CAF=C3=89_=C7=D1=B1=DB?=", "CAFÉ 한글"),
         ("=?gb2312?Q?=BB=E1=D2=E9_CAF=C3=89?=", "会议 CAFÉ"),
         ("=?gb2312?Q?=BB=E1=D2=E9_5=E2=82=AC?=", "会议 5€"),
+        ("=?gb2312?Q?=BB=E1=D2=E9_=D7=90?=", "会议 א"),
         # -- all the bytes of this one are valid UTF-8 --
         ("=?gb2312?Q?=CD=A8=D6=AA_CAF=C3=89?=", "通知 CAFÉ"),
         # -- and an "É" or "€" whose bytes are in different words or partly not encoded --

@@ -68,9 +68,6 @@ _ENCODED_WORDS_RE: Final[re.Pattern[str]] = re.compile(
 # -- what Python reads in an encoded-word that is not in the charset of its label: a C1 control, or
 # -- this character for a byte that it cannot read
 _MISREAD_RE: Final[re.Pattern[str]] = re.compile(r"[\x80-\x9f\ufffd]")
-# -- With a GB 2312 label, also a letter of a script such as Armenian, Hebrew or Arabic. That is
-# -- almost always a character that GBK adds, such as "請", whose bytes are this letter in UTF-8
-_MISREAD_GBK_RE: Final[re.Pattern[str]] = re.compile(r"[\x80-\x9f\u0480-\u07ff\ufffd]")
 
 # -- how many different non-ASCII bytes a text attachment needs before its encoding is guessed. With
 # -- fewer, a Windows-1252 "°" or "’" is often detected as a multi-byte encoding such as Big5, which
@@ -138,7 +135,7 @@ def _relabel_encoded_word(word: re.Match[str]) -> str:
     # -- Python reads as UTF-8 the bytes that are not valid in the charset of the label --
     text = payload.decode(charset, "surrogateescape")
     text = text.encode("utf-8", "surrogateescape").decode("utf-8", "replace")
-    if not (_MISREAD_GBK_RE if superset == "gbk" else _MISREAD_RE).search(text):
+    if not _MISREAD_RE.search(text):
         return word[0]
 
     can_be_utf_8 = superset != "cp1252" or _UTF_8_SIGN_RE.search(payload)
